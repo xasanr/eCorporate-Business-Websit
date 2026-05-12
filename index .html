@@ -1,0 +1,637 @@
+<!DOCTYPE html> 
+<html lang="uz"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Corporate Business Website</title> 
+ 
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"> 
+ 
+<style> 
+ 
+*{ 
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box; 
+} 
+ 
+body{ 
+    font-family:'Roboto',sans-serif; 
+    background:#f3f6fa; 
+    color:#222; 
+} 
+ 
+/* TOP BAR */ 
+ 
+.topbar{ 
+    background:#ffffff; 
+    padding:12px 8%; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    border-bottom:1px solid #dfe7ef; 
+    flex-wrap:wrap; 
+} 
+ 
+.logo{ 
+    display:flex; 
+    align-items:center; 
+    gap:12px; 
+} 
+ 
+.logo-box{ 
+    width:52px; 
+    height:52px; 
+    background:linear-gradient(135deg,#4f7ea9,#8fb2d1); 
+    border-radius:10px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    color:white; 
+    font-size:24px; 
+    font-weight:bold; 
+} 
+ 
+.logo h1{ 
+    font-size:28px; 
+    color:#4d6d8d; 
+} 
+ 
+.top-right{ 
+    text-align:right; 
+} 
+ 
+.phone{ 
+    font-size:26px; 
+    font-weight:bold; 
+    color:#2f4f6f; 
+} 
+ 
+.work{ 
+    color:#777; 
+    font-size:14px; 
+    margin-top:5px; 
+} 
+ 
+/* NAVBAR */ 
+ 
+nav{ 
+    background:linear-gradient(to bottom,#5f87ae,#41698f); 
+    box-shadow:0 3px 8px rgba(0,0,0,0.1); 
+} 
+ 
+.menu{ 
+    width:84%; 
+    margin:auto; 
+    display:flex; 
+    list-style:none; 
+    flex-wrap:wrap; 
+} 
+ 
+.menu li{ 
+    position:relative; 
+} 
+ 
+.menu li a{ 
+    display:block; 
+    padding:16px 24px; 
+    color:white; 
+    text-decoration:none; 
+    font-size:15px; 
+    border-right:1px solid rgba(255,255,255,0.1); 
+    transition:0.3s; 
+} 
+ 
+.menu li:hover > a{ 
+    background:#315779; 
+} 
+ 
+/* DROPDOWN */ 
+ 
+.dropdown{ 
+    position:absolute; 
+    top:100%; 
+    left:0; 
+    background:#4b7398; 
+    min-width:260px; 
+    display:none; 
+    z-index:100; 
+} 
+ 
+.dropdown a{ 
+    border-bottom:1px solid rgba(255,255,255,0.08); 
+} 
+ 
+.menu li:hover .dropdown{ 
+    display:block; 
+} 
+ 
+/* HERO */ 
+ 
+.hero{ 
+    width:84%; 
+    margin:30px auto; 
+    background:white; 
+    box-shadow:0 4px 15px rgba(0,0,0,0.08); 
+    overflow:hidden; 
+    border-radius:8px; 
+} 
+ 
+.slider{ 
+    position:relative; 
+    height:460px; 
+} 
+ 
+.slide{ 
+    position:absolute; 
+    width:100%; 
+    height:100%; 
+    opacity:0; 
+    transition:1s; 
+} 
+ 
+.slide.active{ 
+    opacity:1; 
+} 
+ 
+.slide img{ 
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+} 
+ 
+.overlay{ 
+    position:absolute; 
+    inset:0; 
+    background:rgba(0,0,0,0.35); 
+} 
+ 
+.slide-content{ 
+    position:absolute; 
+    top:50%; 
+    left:8%; 
+    transform:translateY(-50%); 
+    color:white; 
+    max-width:520px; 
+} 
+ 
+.slide-content h2{ 
+    font-size:48px; 
+    margin-bottom:20px; 
+} 
+ 
+.slide-content p{ 
+    line-height:1.8; 
+    margin-bottom:25px; 
+    font-size:18px; 
+} 
+ 
+.btn{ 
+    display:inline-block; 
+    padding:14px 30px; 
+    background:linear-gradient(to bottom,#6d98c1,#4d7396); 
+    color:white; 
+    text-decoration:none; 
+    border-radius:5px; 
+    transition:0.3s; 
+} 
+ 
+.btn:hover{ 
+    background:#315779; 
+} 
+ 
+/* SERVICES */ 
+ 
+.services{ 
+    width:84%; 
+    margin:30px auto 70px; 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+    gap:25px; 
+} 
+ 
+.card{ 
+    background:white; 
+    padding:35px 28px; 
+    border-radius:8px; 
+    text-align:center; 
+    box-shadow:0 3px 10px rgba(0,0,0,0.08); 
+    transition:0.4s; 
+} 
+ 
+.card:hover{ 
+    transform:translateY(-8px); 
+} 
+ 
+.icon{ 
+    width:90px; 
+    height:90px; 
+    margin:auto; 
+    margin-bottom:22px; 
+    border-radius:50%; 
+    background:linear-gradient(to bottom,#6d98c1,#4d7396); 
+    color:white;
+ display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    font-size:38px; 
+} 
+ 
+.card h3{ 
+    margin-bottom:15px; 
+    color:#2f4f6f; 
+    font-size:24px; 
+} 
+ 
+.card p{ 
+    color:#666; 
+    line-height:1.7; 
+} 
+ 
+/* ABOUT */ 
+ 
+.about{ 
+    width:84%; 
+    margin:auto; 
+    background:white; 
+    border-radius:8px; 
+    padding:60px; 
+    display:flex; 
+    gap:40px; 
+    align-items:center; 
+    flex-wrap:wrap; 
+    box-shadow:0 3px 12px rgba(0,0,0,0.08); 
+} 
+ 
+.about img{ 
+    flex:1; 
+    min-width:300px; 
+    width:100%; 
+    border-radius:8px; 
+} 
+ 
+.about-text{ 
+    flex:1; 
+    min-width:300px; 
+} 
+ 
+.about-text h2{ 
+    font-size:42px; 
+    margin-bottom:20px; 
+    color:#315779; 
+} 
+ 
+.about-text p{ 
+    color:#666; 
+    line-height:1.9; 
+    margin-bottom:25px; 
+} 
+ 
+/* FOOTER */ 
+ 
+footer{ 
+    margin-top:70px; 
+    background:#315779; 
+    color:white; 
+    text-align:center; 
+    padding:28px; 
+} 
+ 
+/* MOBILE */ 
+ 
+@media(max-width:900px){ 
+ 
+    .slide-content h2{ 
+        font-size:34px; 
+    } 
+ 
+    .slide-content p{ 
+        font-size:16px; 
+    } 
+ 
+    .menu{ 
+        width:100%; 
+    } 
+ 
+    .menu li a{ 
+        padding:14px 16px; 
+        font-size:14px; 
+    } 
+ 
+    .about{ 
+        padding:35px; 
+    } 
+ 
+} 
+ 
+</style> 
+</head> 
+<body> 
+ 
+<!-- TOPBAR --> 
+ 
+<div class="topbar"> 
+ 
+    <div class="logo"> 
+ 
+        <div class="logo-box"> 
+            BX 
+        </div> 
+ 
+        <h1>BusinessX</h1> 
+ 
+    </div> 
+ 
+    <div class="top-right"> 
+ 
+        <div class="phone"> 
+            +998 90 000-00-++
+        </div> 
+ 
+        <div class="work"> 
+            Ish vaqti: 09:00 dan 17:00 gacha 
+        </div> 
+ 
+    </div> 
+ 
+</div> 
+ 
+<!-- NAVBAR --> 
+ 
+<nav> 
+ 
+    <ul class="menu"> 
+ 
+        <li><a href="#">Bosh Sahifa</a></li> 
+ 
+        <li> 
+            <a href="#">Kompaniya</a> 
+ 
+            <div class="dropdown"> 
+                <a href="#">Biz haqimizda</a> 
+                <a href="#">Jamoamiz</a> 
+                <a href="#">Yangiliklar</a> 
+            </div> 
+ 
+        </li> 
+ 
+        <li> 
+            <a href="#">Xizmatlar</a> 
+ 
+            <div class="dropdown"> 
+                <a href="#">IT Konsalting</a> 
+                <a href="#">Web Dasturlash</a> 
+                <a href="#">Biznes Analitika</a> 
+                <a href="#">Marketing Xizmati</a> 
+            </div> 
+ 
+        </li> 
+ 
+        <li><a href="#">Portfolio</a></li> 
+        <li><a href="#">Mijozlar</a></li> 
+        <li><a href="#">Aloqa</a></li> 
+ 
+    </ul> 
+ 
+</nav> 
+ 
+<!-- HERO --> 
+ 
+<section class="hero"> 
+ 
+    <div class="slider"> 
+ 
+        <!-- SLIDE 1 --> 
+ 
+        <div class="slide active"> 
+ 
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop"> 
+ 
+            <div class="overlay"></div> 
+ 
+            <div class="slide-content"> 
+ 
+                <h2> 
+                    Professional Biznes Sayt 
+                </h2> 
+ 
+                <p> 
+                    Zamonaviy va premium korporativ web sayt dizayni. 
+                    Barcha qurilmalarda mukammal ishlaydi. 
+                </p> 
+ 
+                <a href="#" class="btn"> 
+                    Batafsil 
+                </a> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+        <!-- SLIDE 2 --> 
+ 
+        <div class="slide"> 
+ 
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1600&auto=format&fit=crop"> 
+ 
+            <div class="overlay"></div> 
+ 
+            <div class="slide-content"> 
+ 
+                <h2> 
+                    Kuchli IT Yechimlar 
+                </h2> 
+ 
+                <p> 
+                    Biznesingiz uchun tez va xavfsiz dasturiy yechimlar. 
+                </p> 
+ 
+                <a href="#" class="btn">
+                         Boshlash 
+                </a> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+        <!-- SLIDE 3 --> 
+ 
+        <div class="slide"> 
+ 
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop"> 
+ 
+            <div class="overlay"></div> 
+ 
+            <div class="slide-content"> 
+ 
+                <h2> 
+                    Zamonaviy Dizayn 
+                </h2> 
+ 
+                <p> 
+                    Chiroyli va professional premium web interfeyslar. 
+                </p> 
+ 
+                <a href="#" class="btn"> 
+                    Portfolio 
+                </a> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+    </div> 
+ 
+</section> 
+ 
+<!-- SERVICES --> 
+ 
+<section class="services"> 
+ 
+    <div class="card"> 
+ 
+        <div class="icon">💻</div> 
+ 
+        <h3>IT Konsalting</h3> 
+ 
+        <p> 
+            Professional IT xizmatlari va biznes uchun texnologik yechimlar. 
+        </p> 
+ 
+    </div> 
+ 
+    <div class="card"> 
+ 
+        <div class="icon">🌉</div> 
+ 
+        <h3>Qurilish Loyihalari</h3> 
+ 
+        <p> 
+            Premium va zamonaviy loyiha boshqaruv xizmatlari. 
+        </p> 
+ 
+    </div> 
+ 
+    <div class="card"> 
+ 
+        <div class="icon">📊</div> 
+ 
+        <h3>Biznes Analitika</h3> 
+ 
+        <p> 
+            Kompaniyangiz rivoji uchun kuchli tahliliy xizmatlar. 
+        </p> 
+ 
+    </div> 
+ 
+    <div class="card"> 
+ 
+        <div class="icon">⚙️</div> 
+ 
+        <h3>Texnik Xizmat</h3> 
+ 
+        <p> 
+            Professional texnik qo‘llab-quvvatlash va servis. 
+        </p> 
+ 
+    </div> 
+ 
+</section> 
+ 
+<!-- ABOUT --> 
+ 
+<section class="about"> 
+ 
+    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1400&auto=format&fit=crop"> 
+ 
+    <div class="about-text"> 
+ 
+        <h2> 
+            Biz Haqimizda 
+        </h2> 
+ 
+        <p> 
+            Biz professional korporativ web saytlar va IT xizmatlar yaratamiz. 
+            Zamonaviy texnologiyalar yordamida biznesingizni yangi bosqichga olib chiqamiz. 
+        </p> 
+ 
+        <a href="#" class="btn"> 
+            Ko‘proq 
+        </a> 
+ 
+    </div> 
+ 
+</section> 
+ 
+<footer> 
+    © 2026 BusinessX Corporate Website 
+</footer> 
+ 
+<script> 
+ 
+// SLIDER 
+ 
+var slides = document.querySelectorAll(".slide"); 
+ 
+var current = 0; 
+ 
+function showSlide(index){ 
+ 
+    for(var i = 0; i < slides.length; i++){ 
+ 
+        slides[i].classList.remove("active"); 
+ 
+    } 
+ 
+    slides[index].classList.add("active"); 
+ 
+} 
+ 
+function nextSlide(){ 
+ 
+    current++; 
+ 
+    if(current >= slides.length){ 
+ 
+        current = 0; 
+ 
+    } 
+ 
+    showSlide(current); 
+ 
+} 
+ 
+setInterval(nextSlide, 4000); 
+ 
+// DROPDOWN MOBILE SUPPORT 
+ 
+var menuItems = document.querySelectorAll(".menu li"); 
+ 
+for(var j = 0; j < menuItems.length; j++){ 
+ 
+    menuItems[j].addEventListener("click", function(){ 
+ 
+        var drop = this.querySelector(".dropdown"); 
+ 
+        if(drop){ 
+ 
+            if(drop.style.display === "block"){ 
+ 
+                drop.style.display = "none"; 
+ 
+            }else{ 
+ 
+                drop.style.display = "block"; 
+ 
+            } 
+ 
+        } 
+ 
+    }); 
+ 
+} 
+ 
+</script> 
+ 
+</body> 
+</html>
